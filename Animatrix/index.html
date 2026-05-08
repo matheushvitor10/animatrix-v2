@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ANIMATRIX — Catálogo</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Noto+Sans+JP:wght@300;400;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+
+  <div class="scanlines" aria-hidden="true"></div>
+
+
+  <header class="site-header">
+    <div class="header-glitch-bg" aria-hidden="true"></div>
+    <div class="header-content">
+      <div class="logo-block">
+        <span class="logo-jp">アニメ</span>
+        <h1 class="logo-main" data-text="ANIMATRIX">ANIMATRIX</h1>
+        <span class="logo-sub">// CATÁLOGO v2.0</span>
+      </div>
+      <p class="header-tagline">Explore universos. Descubra histórias.</p>
+    </div>
+  </header>
+
+
+  <section class="age-gate" id="ageGate">
+    <div class="age-gate-card">
+      <div class="age-gate-icon">🔒</div>
+      <h2>Verificação de Idade</h2>
+      <p>Para filtrar conteúdo adequado, informe sua idade:</p>
+      <div class="age-input-row">
+        <input type="number" id="ageInput" min="1" max="99" placeholder="Sua idade" />
+        <button id="ageBtn" onclick="setAge()">ENTRAR</button>
+      </div>
+      <p class="age-note">* Conteúdo adulto será restrito para menores de idade.</p>
+    </div>
+  </section>
+
+
+  <main class="main-content" id="mainContent" style="display:none;">
+
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <span class="user-badge" id="userBadge"></span>
+        <button class="btn-reset" onclick="resetAge()">↩ Trocar Idade</button>
+      </div>
+      <div class="toolbar-right">
+        <label class="filter-label">FILTRAR:</label>
+        <select id="filterGenero" onchange="renderCatalogo()">
+          <option value="">Todos os gêneros</option>
+        </select>
+        <select id="sortSelect" onchange="renderCatalogo()">
+          <option value="nota-desc">Nota ↓</option>
+          <option value="nota-asc">Nota ↑</option>
+          <option value="nome-asc">A → Z</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="stats-bar" id="statsBar"></div>
+
+
+    <div class="catalog-grid" id="catalogGrid"></div>
+
+
+    <div class="empty-state" id="emptyState" style="display:none;">
+      <span>404</span>
+      <p>Nenhum anime encontrado com esse filtro.</p>
+    </div>
+
+  </main>
+
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+    <div class="modal-card" id="modalCard">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p>ANIMATRIX &copy; 2025 &mdash; Feito com <span style="color:var(--accent-pink)">♥</span> e JavaScript</p>
+  </footer>
+
+  <script src="index.js"></script>
+</body>
+</html>
